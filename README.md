@@ -1,25 +1,25 @@
-# Lab 9 — Polymorphism
+## Lab 9 – Java Interfaces
 
-### 1. What is the difference between the reference type and the object type in `Product p = new Book(...)`?
+1. What is the difference between extends and implements?
 
-The reference type is `Product`, while the object type is `Book`. The reference type determines which methods can be called, and the object type determines which overridden method runs.
+`extends` is used when a class inherits from another class. `implements` is used when a class agrees to provide the methods required by an interface.
 
-### 2. Why does `p.getAuthor()` fail to compile when `p` refers to a Book?
+2. Why is Invoice not a subclass of Product? Why can both Book and Invoice implement Printable?
 
-It fails because `getAuthor()` belongs to the `Book` class, not the `Product` class. The reference type is `Product`, so Java does not allow me to call that method.
+An Invoice is not a Product, so it should not extend Product. Both classes can implement Printable because they can both provide display text.
 
-### 3. Why does `product.calculatePrice()` return different results for different products in the same loop?
+3. Why does Java reject first.calculatePrice() when first is declared as Printable?
 
-Each subclass overrides `calculatePrice()` with a different discount. Java chooses the correct method depending on the actual object.
+Java rejects it because Printable does not contain a calculatePrice() method. The reference type only allows access to methods declared in that type.
 
-### 4. What is the purpose of `@Override` and how does it help detect mistakes?
+4. How does the loop in DisplayService select the correct method for each object?
 
-`@Override` tells Java that I am overriding a method from the parent class. It helps detect mistakes by showing a compiler error if the method does not match.
+Java automatically calls the getDisplayText() method belonging to the actual object. This is runtime polymorphism.
 
-### 5. Why did ProductService not need to change when Electronics was introduced?
+5. What error did you observe when you removed the interface method from Invoice, and why?
 
-Because `ProductService` works with the parent class `Product`. Since `Electronics` extends `Product`, it can be added without changing the service.
+Java showed an error because Invoice implements Printable but did not provide the required getDisplayText() method.
 
-### Debugger
+6. Why could you add Customer without modifying DisplayService?
 
-I used the debugger to look at the `item` variable. First, it referred to a Book object. After stepping over the assignment, it referred to a Software object. The reference type stayed Product, but the runtime object changed.
+Customer implements Printable, so it can be added to the existing ArrayList and displayed by DisplayService using the same method.
